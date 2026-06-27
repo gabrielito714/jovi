@@ -47,5 +47,5 @@ def usuario_logout(request):
 
 @login_required
 def usuario_registros(request):
-    registros = ClienteRegistro.objects.all().order_by("-fecha_registro")
+    registros = ClienteRegistro.objects.order_by("-fecha_registro")
     return render(request, "usuario_registros.html", {"registros": registros})

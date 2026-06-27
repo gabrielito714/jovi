@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kovi - Proyecto Django
 
 Sistema web monolítico Django para la marca Kovi, con formulario de captación de clientes, listado protegido y panel administrativo.
@@ -66,3 +67,6 @@ Sistema web monolítico Django para la marca Kovi, con formulario de captación 
 Si quieres, puedo agregar:
 - `requirements.txt` para dependencias.
 - un script de inicialización o `README` con comandos de Git detallados.
+=======
+# jovi
+>>>>>>> origin/main

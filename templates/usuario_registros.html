@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="form-card p-4 p-lg-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1">Listado de registros de clientes</h3>
+                    <p class="text-muted mb-0">Aquí se muestran todos los datos captados en Kovi.</p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="{% url 'usuario_logout' %}" class="btn btn-outline-secondary">Cerrar sesión</a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Nombre completo</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Fecha de cumpleaños</th>
+                            <th>Comentario</th>
+                            <th>Fecha de registro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for registro in registros %}
+                            <tr>
+                                <td>{{ registro.nombre_completo }}</td>
+                                <td>{{ registro.telefono }}</td>
+                                <td>{{ registro.correo|default:'-' }}</td>
+                                <td>{{ registro.fecha_cumpleanos|date:'Y-m-d'|default:'-' }}</td>
+                                <td>{{ registro.comentario|default:'-' }}</td>
+                                <td>{{ registro.fecha_registro|date:'Y-m-d H:i' }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No hay registros por mostrar.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
